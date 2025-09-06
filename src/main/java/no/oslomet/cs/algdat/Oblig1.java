@@ -168,10 +168,63 @@ public class Oblig1 {
     }
 
     // Oppgave 8
-    public static int[] indeksSortering(int[] a) {throw new UnsupportedOperationException();}
+    public static int[] indeksSortering(int[] a) {
+        if (a==null){
+            throw new NullPointerException("Indekssortering: input-tabellen er null.");
+        }
+        final int n = a.length;
+        if(n<=1){
+            int [] indekser = new int[n];
+            for(int i=0; i<n; i++) indekser[i]=i;
+            return indekser;
+        }
+        int [] indekser= new int[n];
+        for(int i =0; i<n; i++){
+            indekser[i]=i;
+        }
+        for (int i=1; i<n; i++){
+            int indeksSomSettesInn= indekser[i];
+            int verdiSomSettesInn=a[indeksSomSettesInn];
+
+            int j = i-1;
+            while(j>=0 && a[indekser[j]] > verdiSomSettesInn){
+                indekser[j+1]=indekser[j];
+                j--;
+            }
+            indekser[j+1]=indeksSomSettesInn;
+        }
+        return indekser;
+        }
 
     // Oppgave 9
-    public static int[] tredjeMin(int[] a) {throw new UnsupportedOperationException();}
+    public static int[] tredjeMin(int[] a) {
+        if(a==null|| a.length<3){
+            throw new NoSuchElementException("Tabellen må ha minst tre verdier");
+        }
+        int min1Idx=0, min2Idx=1, min3Idx=2;
+        if (a[min2Idx] < a[min1Idx]) { int t = min1Idx; min1Idx = min2Idx; min2Idx = t; }
+        if (a[min3Idx] < a[min2Idx]) { int t = min2Idx; min2Idx = min3Idx; min3Idx = t; }
+        if (a[min2Idx] < a[min1Idx]) { int t = min1Idx; min1Idx = min2Idx; min2Idx = t; }
+
+        for(int i =3; i<a.length; i++){
+            int x=a[i];
+
+            if(x<a[min1Idx]){
+                min3Idx = min2Idx;
+                min2Idx = min1Idx;
+                min1Idx = i;
+            } else if (x < a[min2Idx]) {          // Mellom minste og nest minste
+                min3Idx = min2Idx;
+                min2Idx = i;
+            } else if (x < a[min3Idx]) {          // Mellom nest minste og tredje minste
+                min3Idx = i;
+            }
+        }
+
+        return new int[] { min1Idx, min2Idx, min3Idx };
+
+    }
+
 
     // Oppgave 10
     public static boolean inneholdt(String a, String b) {throw new UnsupportedOperationException();}
