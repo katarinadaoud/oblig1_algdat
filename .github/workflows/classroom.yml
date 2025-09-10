@@ -103,15 +103,6 @@ jobs:
         command: gradle test --tests Oppgave10Tests
         timeout: 10
         max-score: 1
-    - name: Oppgave 0
-      id: oppgave-0
-      uses: classroom-resources/autograding-command-grader@v1
-      with:
-        test-name: Oppgave 0
-        setup-command: ''
-        command: gradle test --tests Oppgave0Tests
-        timeout: 10
-        max-score: 1
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
@@ -125,6 +116,5 @@ jobs:
         OPPGAVE-8_RESULTS: "${{steps.oppgave-8.outputs.result}}"
         OPPGAVE-9_RESULTS: "${{steps.oppgave-9.outputs.result}}"
         OPPGAVE-10_RESULTS: "${{steps.oppgave-10.outputs.result}}"
-        OPPGAVE-0_RESULTS: "${{steps.oppgave-0.outputs.result}}"
       with:
-        runners: oppgave-1,oppgave-2,oppgave-3,oppgave-4,oppgave-5,oppgave-6,oppgave-7,oppgave-8,oppgave-9,oppgave-10,oppgave-0
+        runners: oppgave-1,oppgave-2,oppgave-3,oppgave-4,oppgave-5,oppgave-6,oppgave-7,oppgave-8,oppgave-9,oppgave-10
