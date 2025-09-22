@@ -67,6 +67,31 @@ public class Oblig1 {
     }
 
     // Oppgave 4
+    private static void bytt(int[] tabell, int i, int j){
+        int tmp = tabell[i];
+        tabell[i]=tabell[j];
+        tabell[j]=tmp;
+    }
+    private static int parterPåVerdi(int[] tabell, int fra, int til){
+        int venstre = fra, høyre = til-1;
+        int pivot = tabell[til];
+        while(true){
+            while (venstre <= høyre && tabell[venstre] < pivot) venstre++;
+            while (venstre <= høyre && tabell[høyre] >= pivot) høyre--;
+            if (venstre > høyre) break;
+            bytt(tabell, venstre++, høyre--);
+    }
+    bytt(tabell, venstre, til);
+    return venstre;
+}
+
+private static void kvikkSorter(int[] tabell, int fra, int til) {
+    if (til - fra <= 0) return;
+    int k = parterPåVerdi(tabell, fra, til);
+    kvikkSorter(tabell, fra, k - 1);
+    kvikkSorter(tabell, k + 1, til);
+}
+
     public static void delsortering(int[] a) {
       int n= a.length;
       if (n<=1)return;
@@ -79,19 +104,20 @@ public class Oblig1 {
       int oddetallIndex=0;
       int partallIndex= antallOddetall;
 
-      for (int verdi: a){
-          if ((verdi & 1) !=0){
-              tmp [oddetallIndex++]=verdi;
-          } else {
-              tmp[partallIndex++]=verdi;
-          }
-      }
-      Arrays.sort(tmp, 0, antallOddetall);
-      Arrays.sort(tmp, antallOddetall, n);
-      System.arraycopy(tmp,0,a,0,n);
+      for (int verdi : a) {
+            if ((verdi & 1) != 0) tmp[oddetallIndex++] = verdi;
+            else                  tmp[partallIndex++] = verdi;
+        }
 
+      if (antallOddetall > 1)
+            kvikkSorter(tmp, 0, antallOddetall - 1);
+      if (n - antallOddetall > 1)
+            kvikkSorter(tmp, antallOddetall, n - 1);
 
+        // kopier tilbake
+        System.arraycopy(tmp, 0, a, 0, n);
     }
+
 
     // Oppgave 5
     public static void rotasjon(char[] a) {
