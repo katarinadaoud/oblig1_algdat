@@ -19,7 +19,7 @@ jobs:
       with:
         test-name: Oppgave 1
         setup-command: ''
-        command: gradle test --tests Oppgave1Tests
+        command: "./gradlew test --tests Oppgave1Tests"
         timeout: 10
         max-score: 1
     - name: Oppgave 2
@@ -28,7 +28,7 @@ jobs:
       with:
         test-name: Oppgave 2
         setup-command: ''
-        command: gradle test --tests Oppgave2Tests
+        command: "./gradlew test --tests Oppgave2Tests"
         timeout: 10
         max-score: 1
     - name: Oppgave 3
@@ -37,7 +37,7 @@ jobs:
       with:
         test-name: Oppgave 3
         setup-command: ''
-        command: gradle test --tests Oppgave3Tests
+        command: "./gradlew test --tests Oppgave3Tests"
         timeout: 10
         max-score: 1
     - name: Oppgave 4
@@ -46,7 +46,7 @@ jobs:
       with:
         test-name: Oppgave 4
         setup-command: ''
-        command: gradle test --tests Oppgave4Tests
+        command: "./gradlew test --tests Oppgave4Tests"
         timeout: 10
         max-score: 1
     - name: Oppgave 5
@@ -55,7 +55,7 @@ jobs:
       with:
         test-name: Oppgave 5
         setup-command: ''
-        command: gradle test --tests Oppgave5Tests
+        command: "./gradlew test --tests Oppgave5Tests"
         timeout: 10
         max-score: 1
     - name: Oppgave 6
@@ -64,7 +64,7 @@ jobs:
       with:
         test-name: Oppgave 6
         setup-command: ''
-        command: gradle test --tests Oppgave6Tests
+        command: "./gradlew test --tests Oppgave6Tests"
         timeout: 10
         max-score: 1
     - name: Oppgave 7
@@ -73,7 +73,7 @@ jobs:
       with:
         test-name: Oppgave 7
         setup-command: ''
-        command: gradle test --tests Oppgave7Tests
+        command: "./gradlew test --tests Oppgave7Tests"
         timeout: 10
         max-score: 1
     - name: Oppgave 8
@@ -82,7 +82,7 @@ jobs:
       with:
         test-name: Oppgave 8
         setup-command: ''
-        command: gradle test --tests Oppgave8Tests
+        command: "./gradlew test --tests Oppgave8Tests"
         timeout: 10
         max-score: 1
     - name: Oppgave 9
@@ -91,7 +91,7 @@ jobs:
       with:
         test-name: Oppgave 9
         setup-command: ''
-        command: gradle test --tests Oppgave9Tests
+        command: "./gradlew test --tests Oppgave9Tests"
         timeout: 10
         max-score: 1
     - name: Oppgave 10
@@ -100,16 +100,7 @@ jobs:
       with:
         test-name: Oppgave 10
         setup-command: ''
-        command: gradle test --tests Oppgave10Tests
-        timeout: 10
-        max-score: 1
-    - name: Oppgave 0
-      id: oppgave-0
-      uses: classroom-resources/autograding-command-grader@v1
-      with:
-        test-name: Oppgave 0
-        setup-command: ''
-        command: gradle test --tests Oppgave0Tests
+        command: "./gradlew test --tests Oppgave10Tests"
         timeout: 10
         max-score: 1
     - name: Autograding Reporter
@@ -125,6 +116,5 @@ jobs:
         OPPGAVE-8_RESULTS: "${{steps.oppgave-8.outputs.result}}"
         OPPGAVE-9_RESULTS: "${{steps.oppgave-9.outputs.result}}"
         OPPGAVE-10_RESULTS: "${{steps.oppgave-10.outputs.result}}"
-        OPPGAVE-0_RESULTS: "${{steps.oppgave-0.outputs.result}}"
       with:
-        runners: oppgave-1,oppgave-2,oppgave-3,oppgave-4,oppgave-5,oppgave-6,oppgave-7,oppgave-8,oppgave-9,oppgave-10,oppgave-0
+        runners: oppgave-1,oppgave-2,oppgave-3,oppgave-4,oppgave-5,oppgave-6,oppgave-7,oppgave-8,oppgave-9,oppgave-10
