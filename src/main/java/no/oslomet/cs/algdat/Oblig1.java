@@ -12,20 +12,21 @@ public class Oblig1 {
         return 1;
     }
 
-    // Oppgave 1
+    //Hvis du har to ulike lister kan du fint dele det opp i de to metodene int maks og int ombyttinger
+
+    // Oppgave 1c //boblesortering
     public static int maks(int[] a) {
             if (a.length == 0) throw new NoSuchElementException("Tabellen er tom");
             for (int i = 1; i < a.length; i++) {
                 if (a[i - 1] > a[i]) {
                     int tmp = a[i - 1];
                     a[i - 1] = a[i];
-                    a[i] = tmp;
                 }
             }
-            return a[a.length - 1];
+            return a[a.length - 1]; //siste verdi returneres/maksverdien. Dersom vi skulle returnert hele det muterte arrayet hadde vi skrevet return a;
         }
 
-
+//antall ombyttinger
         public static int ombyttinger(int[] a) {
         int antall=0;
 
@@ -41,7 +42,55 @@ public class Oblig1 {
 
     }
 
-    // Oppgave 2
+    //dersom du vil ha returnert antall og bytter fra samme liste så burde du ha en samlet kode for å unngå mutasjon:
+
+    public record MaxOgBytter(int maks, int bytter){}//fungerer som en beholder, returnerer både ombyttinger og det muterte arrayet,
+    //altså en liten beholder med to feil: maks og bytter. Brukes for å returnere begge verdiene fra en metode.
+    public static MaxOgBytter bubblePassMaxOgBytterInPlace(int[] a) { //metode som kjører én boblegang "in place" endrer arrayet a.
+        if (a.length == 0) throw new NoSuchElementException("Tom");
+        int bytter = 0; //teller antall bytter vi gjør i denne passeringen.
+        for (int i = 1; i < a.length; i++) {
+            if (a[i - 1] > a[i]) {
+                int tmp = a[i - 1];
+                a[i - 1] = a[i];
+                a[i] = tmp;
+                bytter++;
+            }
+        }
+        return new MaxOgBytter(a[a.length - 1], bytter); //etter en boblegang ligger største verdi i siste posisjon. Returnerer både maks (siste element) og antall bytter i en record
+    }
+            public static MaxOgBytter bubblePassMaxOgBytterNoMutate(int[] a){// samme resultat som over, men uten å endre orginalen a
+                    return bubblePassMaxOgBytterInPlace(a.clone()); //lager en kopi av a og kjører in place varianten på kopien.
+                //orginalen a forblir urørt. Vi gjør dete for å gjenbruke koden uten bivirkninger.
+            }
+
+/*
+“In place” = algoritmen jobber direkte på samme array og skriver tilbake i det (muterer det), i stedet for å lage en ny struktur.
+I boble-pass-kode betyr det:
+-bytter elementer i a (a[i-1] = a[i]; a[i] = tmp;)
+- ekstra minnebruk er O(1) (bare tmp og tellere)
+-bivirkning: a er endret etterpå (maks havner sist)
+
+Kontrast:
+- No-mutate: kjør på en kopi (a.clone()) → originalen a bevares.
+-Simulering: beregn maks/bytter uten å skrive til arrayet (ingen kopi, ingen mutasjon), men da må du kode logikken litt annerledes.
+bubblePassMaxOgBytterNoMutate(int[] a) (kloner før in-place)
+
+Minnebruk: O(n) ekstra for kopien (a.clone()), i tillegg til O(1) for selve passet (tmp, tellere).
+Tidskost: O(n) for klonen + O(n) for boble-pass = fortsatt O(n) totalt (med større konstantledd).
+Bivirkninger: Ingen på originalen a. All mutasjon skjer på kopien. Ingen alias-problemer, trygg å bruke når andre deler referansen til a.
+Praktiske trade-offs: + enkel, gjenbruker samme logikk; − mer allokering/GC, kan være dyrt for veldig store arrayer.
+
+Alternativ for helt uten kopi
+
+Simuler uten skriving (bær “boblen” i variabler):
+Minnebruk: O(1). Bivirkninger: ingen.
+Ulempen er at du må vedlikeholde en egen implementasjon (ikke samme in-place-kode).
+ */
+
+    // Oppgave 2 //dette er ikke en sorteringsalgoritme men en lineær skann over en allerede sortert tabell for å
+    //telle antall distinkte verdier. Den utnytter sorteringsforutsetningen a[i]<a[i-1], hvis ikke kaster den unntak.
+    //kompleksitet: O(n) tidm O(1) minne, ingen mutasjon
     public static int antallUlikeSortert(int[] a) {
         if (a.length ==0) return 0;
 
@@ -58,6 +107,12 @@ public class Oblig1 {
     }
 
     // Oppgave 3
+/* Dette er ikke en sortering, men en lineær skann med HashSet for å telle unike verdier.
+ Hashset er en samling uten duplikater basert på hashing. Passer å bruke dette når du vil telle antall distinkte verdier
+ i en usortert liste uten å sortere hele greia: altså når du vil fjerne/unngå duplikater eller sjekke om jeg har sett denne verdien før raskt, og du ikke bryr deg om rekkefølgen
+Haash lager et tall ( en fingeravtrykk kode" fra verdien din og bruker tallet til å finne hvilken bøtte i en tabell den skal ligge i.
+Når to verdier havner i samme bøtte sjekkes de med equals() for å se om de faktisk er like før man lagrer eller sier "finnes allerede"
+ */
     public static int antallUlikeUsortert(int[] a) {
         Set<Integer> unike= new HashSet<>();
         for (int verdi : a) {
@@ -66,56 +121,54 @@ public class Oblig1 {
         return unike.size();
     }
 
-    // Oppgave 4
-    private static void bytt(int[] tabell, int i, int j){
-        int tmp = tabell[i];
-        tabell[i]=tabell[j];
-        tabell[j]=tmp;
+// oppgave 4
+public static void delsortering(int[] a) {
+    if (a.length <= 1) return;
+
+    int i = 0, j = a.length - 1;
+    while (i <= j) {
+        while (i <= j && (a[i] % 2 != 0)) i++;
+        while (i <= j && (a[j] % 2 == 0)) j--;
+        if (i < j) bytt(a, i++, j--);
     }
-    private static int parterPåVerdi(int[] tabell, int fra, int til){
-        int venstre = fra, høyre = til-1;
-        int pivot = tabell[til];
-        while(true){
-            while (venstre <= høyre && tabell[venstre] < pivot) venstre++;
-            while (venstre <= høyre && tabell[høyre] >= pivot) høyre--;
-            if (venstre > høyre) break;
-            bytt(tabell, venstre++, høyre--);
-    }
-    bytt(tabell, venstre, til);
-    return venstre;
+    int grense = i;
+
+    quicksort(a, 0, grense - 1);
+    quicksort(a, grense, a.length - 1);
 }
 
-private static void kvikkSorter(int[] tabell, int fra, int til) {
-    if (til - fra <= 0) return;
-    int k = parterPåVerdi(tabell, fra, til);
-    kvikkSorter(tabell, fra, k - 1);
-    kvikkSorter(tabell, k + 1, til);
-}
+    private static void bytt(int[] a, int i, int j) {
+        int t = a[i]; a[i] = a[j]; a[j] = t;
+    }
 
-    public static void delsortering(int[] a) {
-      int n= a.length;
-      if (n<=1)return;
+    private static void quicksort(int[] a, int lo, int hi) {
+        if (lo >= hi) return;
+        if (hi - lo <= 16) { insertionsort(a, lo, hi); return; }
+        int p = parti(a, lo, hi);
+        quicksort(a, lo, p);
+        quicksort(a, p + 1, hi);
+    }
 
-      int antallOddetall=0;
-      for (int v:a) if ((v&1) !=0) antallOddetall++;
-
-      int [] tmp = new int [n];
-
-      int oddetallIndex=0;
-      int partallIndex= antallOddetall;
-
-      for (int verdi : a) {
-            if ((verdi & 1) != 0) tmp[oddetallIndex++] = verdi;
-            else                  tmp[partallIndex++] = verdi;
+    private static int parti(int[] a, int lo, int hi) {
+        int pivot = a[lo + (hi - lo) / 2];
+        int i = lo - 1, j = hi + 1;
+        while (true) {
+            do { i++; } while (a[i] < pivot);
+            do { j--; } while (a[j] > pivot);
+            if (i >= j) return j;
+            bytt(a, i, j);
         }
+    }
 
-      if (antallOddetall > 1)
-            kvikkSorter(tmp, 0, antallOddetall - 1);
-      if (n - antallOddetall > 1)
-            kvikkSorter(tmp, antallOddetall, n - 1);
-
-        // kopier tilbake
-        System.arraycopy(tmp, 0, a, 0, n);
+    private static void insertionsort(int[] a, int lo, int hi) {
+        for (int k = lo + 1; k <= hi; k++) {
+            int x = a[k], i = k - 1;
+            while (i >= lo && a[i] > x) {
+                a[i + 1] = a[i];
+                i--;
+            }
+            a[i + 1] = x;
+        }
     }
 
 

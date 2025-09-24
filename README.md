@@ -36,10 +36,8 @@ Formålet med oppgaven er å sortere tabellen slik at alle oddetallene kommer f�
 Sjekker først om arrayet allerede er delsortert.
 Bruker forløkke til å sjekke om hvert tall er oddetall (v&1) eller partall(v&0) --> teller økes.
 Lager midlertidig array tmp dre jeg bygger resultatet og definerer to pekere: oddetallIndeks og partallIndeks. 
-NB!! ENDRET oppgaven:
-        Partisjonerte tabellen etter paritet med bugger tmp: alle oddetall foran, alle partal bak.
-        Deretter sorteres hver del separat med kvikkSorter/parterPåVerdi (pivot=siste element), altså endret her fra Arrays.Sort.
-        Så kopieres resultatet tilbake til originaltabellen; håndterer tom/1-element-tilfeller og gir sortert [odd|partall] i O(nlogn).
+NB!! ENDRET oppgaven: til quicksort
+       
 
 ### Oppgave 5
 Metoden skulle rotere alle tegn i tabellen én plass mot høyre: det siste elementet flyttes til første plass, mens alle andre elementer skyves ett hakk til høyre. 
